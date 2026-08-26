@@ -1,0 +1,232 @@
+/* CSS VARIABLES & RESET */
+:root {
+    --emirates-red: #D71A21;
+    --emirates-green: #007A3D;
+    --emirates-white: #FFFFFF;
+    --warm-gold: #C5A059;
+    --warm-gold-light: #DFC28E;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--cream-bg);
+    color: var(--dark-brown);
+    font-family: 'Montserrat', sans-serif;
+    overflow-x: hidden;
+    line-height: 1.6;
+}
+
+/* HEADER STYLING WITH SOLID BRIGHT RED & GREEN ACCENT BAR */
+.airline-header {
+    background-color: var(--emirates-red);
+    color: var(--emirates-white);
+    padding: 60px 40px;
+    border-bottom: 4px solid var(--warm-gold);
+    border-top: 4px solid var(--emirates-green);
+    position: relative;
+    box-shadow: 0 10px 30px rgba(215, 26, 33, 0.2);
+}
+
+.header-content {
+    max-width: 1300px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 30px;
+}
+
+.header-text {
+    flex: 1;
+    min-width: 280px;
+    z-index: 2;
+}
+
+.gold-line-top, .gold-line-bottom {
+    width: 80px;
+    height: 2px;
+    background-color: var(--warm-gold);
+    margin: 10px 0;
+}
+
+.airline-header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.5rem;
+    font-weight: 700;
+    letter-spacing: 4px;
+    color: var(--emirates-white);
+    margin: 0;
+}
+
+.airline-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 400;
+    letter-spacing: 6px;
+    color: var(--warm-gold-light);
+    margin-bottom: 5px;
+}
+
+.tagline {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 500;
+    letter-spacing: 8px;
+    color: var(--emirates-white);
+    margin-top: 15px;
+    opacity: 0.95;
+}
+
+/* AIRCRAFT IMAGE CONTAINER IN HEADER */
+.header-aircraft-container {
+    flex: 1.5;
+    min-width: 320px;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+}
+
+.aircraft-image {
+    max-width: 100%;
+    height: auto;
+    max-height: 280px;
+    filter: drop-shadow(0 15px 25px rgba(0, 0, 0, 0.4));
+    transform: scale(1.02);
+    transition: transform 0.5s ease;
+}
+
+.aircraft-image:hover {
+    transform: scale(1.05);
+}
+
+/* MAIN MENU LAYOUT */
+.menu-container {
+    max-width: 1200px;
+    margin: 60px auto;
+    padding: 0 20px;
+}
+
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(520px, 1fr));
+    gap: 40px;
+}
+
+@media (max-width: 768px) {
+    .menu-grid {
+        grid-template-columns: 1fr;
+    }
+    .airline-header h1 {
+        font-size: 2.5rem;
+    }
+    .airline-header h2 {
+        font-size: 1.5rem;
+    }
+}
+
+/* MENU CARDS WITH GREEN ACCENT HIGHLIGHTS */
+.menu-card {
+    background-color: var(--card-bg);
+    border-radius: 12px;
+    border: 1px solid rgba(197, 160, 89, 0.3);
+    box-shadow: 0 8px 24px rgba(215, 26, 33, 0.06);
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    position: relative;
+}
+
+.menu-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 4px;
+    height: 100%;
+    background-color: var(--emirates-green);
+}
+
+.menu-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 32px rgba(215, 26, 33, 0.12);
+    border-color: var(--warm-gold);
+}
+
+.card-header {
+    background-color: var(--emirates-red);
+    padding: 18px 24px;
+    border-bottom: 2px solid var(--warm-gold);
+    text-align: center;
+}
+
+.card-header h3 {
+    font-family: 'Playfair Display', serif;
+    color: var(--warm-gold-light);
+    font-size: 1.3rem;
+    font-weight: 600;
+    letter-spacing: 3px;
+    margin: 0;
+}
+
+.card-body {
+    padding: 30px 40px;
+}
+
+.meal-row {
+    text-align: center;
+    padding: 12px 0;
+}
+
+.meal-row span {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    color: var(--dark-brown);
+    font-weight: 500;
+    letter-spacing: 0.5px;
+}
+
+.meal-separator {
+    height: 1px;
+    width: 60%;
+    margin: 0 auto;
+    background: linear-gradient(to right, transparent, var(--warm-gold), transparent);
+    opacity: 0.5;
+}
+
+/* FOOTER STYLING */
+.airline-footer {
+    background-color: #1a0305;
+    color: var(--warm-gold-light);
+    text-align: center;
+    padding: 40px 20px;
+    border-top: 3px solid var(--emirates-green);
+    border-bottom: 3px solid var(--warm-gold);
+    margin-top: 80px;
+}
+
+.footer-content {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.footer-quote {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    letter-spacing: 2px;
+    font-style: italic;
+    margin-bottom: 12px;
+    color: var(--emirates-white);
+}
+
+.footer-brand {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.85rem;
+    letter-spacing: 4px;
+    color: var(--warm-gold);
+    font-weight: 600;
+}
